@@ -25,11 +25,12 @@
 <div class="card"><div class="eyebrow">Actividad</div><h2>Tus últimos movimientos</h2><div id="activity" class="muted">Todavía no hay movimientos.</div></div>
 <div class="card"><div class="eyebrow">Tu opinión importa</div><h2>¿Cómo estuvo tu experiencia?</h2><p class="muted">Contanos cómo te fue. Tu opinión es voluntaria y no afecta tus puntos ni premios.</p><div class="rating" id="rating"><button data-v="1">★</button><button data-v="2">★</button><button data-v="3">★</button><button data-v="4">★</button><button data-v="5">★</button></div><label>Comentario (opcional)</label><textarea id="feedbackText" rows="3" placeholder="Queremos leerte..."></textarea><button id="feedbackBtn">Enviar opinión</button><a id="googleReview" class="btn secondary" href="https://maps.app.goo.gl/PRhJA7iikiDm3r8z9?g_st=ac" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none">También podés dejar una reseña en Google</a><div id="feedbackMsg" class="notice hidden"></div></div>
 </section><div class="foot">Pizza JAS Club · Programa de fidelidad</div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" onerror="this.onerror=null;this.src='https://unpkg.com/@supabase/supabase-js@2'"></script>
 <script>
 (() => {
  const URL='https://llvlaearojdewwxbdrfw.supabase.co';
  const KEY='sb_publishable_e92iQECAsFCg9DdQkAohag_K6XiiCKa';
+ if(!window.supabase?.createClient){const box=document.getElementById("authMsg");box.textContent="No se pudo cargar el servicio de inicio de sesión. Revisá tu conexión y recargá la página.";box.className="notice error";return;}
  const {createClient}=window.supabase;
  const db=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storage:window.localStorage}});
  const $=id=>document.getElementById(id), BUSINESS='pizza-jas';
