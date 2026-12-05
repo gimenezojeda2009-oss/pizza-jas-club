@@ -136,7 +136,7 @@ function openCustomerDetail(id){
  ['Visitas acumuladas',Number(x.total_visits||0)],
  ['Sellos actuales',Number(x.visits_balance||0)],
  ['Puntos disponibles',Number(x.points_balance||0)],
- ['Racha actual',Number(x.current_streak||0)],
+ ['Racha actual',streakValue(x.last_visit_date,x.current_streak)],
  ['Mejor racha',Number(x.best_streak||0)]
  ];
  $('detailGrid').innerHTML=items.map(([k,v])=>'<div class="detail-item"><small>'+esc(k)+'</small><b>'+esc(v)+'</b></div>').join('');
