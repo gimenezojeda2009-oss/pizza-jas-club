@@ -98,7 +98,7 @@ $('loginForm').addEventListener('submit',async event=>{
 $('registerForm').addEventListener('submit',async event=>{
   event.preventDefault();event.stopPropagation();
   const button=$('registerBtn');busy(button,true,'Creando cuenta...');clearMessage(authMessage);
-  try{const client=await ensureClient();const email=$('regEmail').value.trim();const referral=$('regReferral').value.trim().toUpperCase();if(referral)localStorage.setItem('pjas_pending_referral',referral);else localStorage.removeItem('pjas_pending_referral');const {data,error}=await client.auth.signUp({email,password:$('regPassword').value,options:{data:{full_name:$('regName').value.trim(),phone:$('regPhone').value.trim(),birthday:$('regBirthday').value||null,referral_code:referral||null}}});if(error)throw error;
+  try{const client=await ensureClient();const email=$('regEmail').value.trim();const referral=$('regReferral').value.trim().toUpperCase();const {data,error}=await client.auth.signUp({email,password:$('regPassword').value,options:{data:{full_name:$('regName').value.trim(),phone:$('regPhone').value.trim(),birthday:$('regBirthday').value||null,referral_code:referral||null}}});if(error)throw error;
     if(data.session&&data.user){await enterWith(data.user);}else{showLogin();$('loginEmail').value=email;message(authMessage,'Cuenta creada. Revisá tu correo para confirmar el registro y después iniciá sesión.','success');}
   }catch(error){message(authMessage,explain(error));}
   finally{busy(button,false);}
